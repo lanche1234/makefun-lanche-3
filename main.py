@@ -1,27 +1,12 @@
-"""Write the one-line printer excuse to /output/entry.txt.
-
-The printer has read the apology letter it is being made to print, and it
-objects to page 2. It jams there rather than put its name on a non-apology.
-"""
+"""Write the entry: one funny excuse for leaving someone on read."""
 
 import os
+from pathlib import Path
 
 LINE = (
-    "I jammed on page 2 of your apology letter, right after 'I'm sorry you feel that way,' "
-    "because that's not an apology and I won't be the machine that mails it."
+    "I read your message, told myself I'd reply in a minute, and I'm pleased to report that the minute is now in its fourth day."
 )
 
-
-def main() -> None:
-    # The gate accepts 1 to 160 characters of UTF-8 text.
-    if not (1 <= len(LINE) <= 160):
-        raise SystemExit("entry text is outside the 1..160 character gate")
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
-
-
-if __name__ == "__main__":
-    main()
+out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+out_dir.mkdir(parents=True, exist_ok=True)
+(out_dir / "entry.txt").write_bytes((LINE + "\n").encode("utf-8"))
