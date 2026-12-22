@@ -1,19 +1,29 @@
-"""Write the entry text to the output directory."""
+"""Your Fridge Writes Your Dating Profile - make.fun entry.
+
+Writes the entry's one-line dating profile to entry.txt in the output
+directory (MAKEFUN_OUTPUT_DIR, or /output inside the grader).
+
+Run it locally with:
+    MAKEFUN_OUTPUT_DIR=out python main.py
+"""
 
 import os
 from pathlib import Path
 
 LINE = (
-    "Sorry I forgot to reply\u2014I answered you in my head and then got mad "
-    "at you for leaving me on read."
+    "He's 34, tall, and looking for love; I'm his fridge, and the only date "
+    "he's had all year is the one I wrote on the yogurt."
 )
+
+# The gate accepts 1-200 characters; the line sits comfortably inside it.
+assert 1 <= len(LINE) <= 200
 
 
 def main() -> None:
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    with open(out_dir / "entry.txt", "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(LINE + "\n")
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    with open(output_dir / "entry.txt", "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(LINE + "\n")
 
 
 if __name__ == "__main__":
