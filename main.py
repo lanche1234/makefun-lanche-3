@@ -1,26 +1,23 @@
-"""Write the houseplant's annual performance review to entry.txt."""
-import os
-import sys
+#!/usr/bin/env python3
+"""make.fun entry: One Egg, One Seriously Upgraded Breakfast.
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+Writes one plain-text line to $MAKEFUN_OUTPUT_DIR/entry.txt
+(/output/entry.txt when the grader sets no override).
+"""
+
+import os
 
 LINE = (
-    "Watering: sporadic. Light: moved me twice, both into shade. "
-    "Yellow leaves: three, 'monitored' since March. "
-    "Best growth quarter: your PTO. "
-    "Overall: Meets Expectations. Recommendation: more PTO."
+    "Grate a small handful of parmesan into a hot nonstick pan, crack one egg on top, "
+    "and cover until set. The cheese melts into a crisp golden crust that shatters under the yolk."
 )
 
 
 def main():
-    text = LINE.strip()
-    if "\n" in text or len(text) > 200:
-        raise ValueError("entry must be one line of at most 200 characters")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(text + "\n")
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(LINE + "\n")
 
 
 if __name__ == "__main__":
